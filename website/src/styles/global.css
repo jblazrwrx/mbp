@@ -325,7 +325,7 @@ h1 {
 }
 
 .is-flying .butterfly-trail {
-	animation: butterfly-trail 4.8s linear both;
+	animation: butterfly-trail 4.8s ease-in-out both;
 }
 
 .is-flying .butterfly-wing {
@@ -339,9 +339,9 @@ h1 {
 }
 
 @keyframes butterfly-trail {
-	0% { clip-path: inset(0 100% 0 0); opacity: 0.7; }
-	75% { opacity: 0.7; }
-	100% { clip-path: inset(0); opacity: 0.4; }
+	0% { clip-path: inset(0 92% 0 0); opacity: 0.7; }
+	50% { clip-path: inset(0 50% 0 0); opacity: 0.7; }
+	100% { clip-path: inset(0 11% 0 0); opacity: 0.4; }
 }
 
 @keyframes butterfly-flutter {
