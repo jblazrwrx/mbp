@@ -34,7 +34,7 @@ if (!heroImage) throw new Error(`Services hero image not found in src/assets: ${
 			<p>{content.pages.services.sectionDescription}</p>
 			<div class="service-list">
 				{content.services.map((service) => (
-					<details class="service-item service-accordion" id={service.name.toLowerCase()} name="services">
+					<details class="service-item service-accordion" id={service.name.toLowerCase()}>
 						<summary>
 							<span class="service-copy">
 								<h3>{service.name}</h3>
@@ -75,12 +75,7 @@ if (!heroImage) throw new Error(`Services hero image not found in src/assets: ${
 
 	accordions.forEach((accordion) => {
 		accordion.addEventListener('toggle', () => {
-			if (!accordion.open) return;
-
-			accordions.forEach((other) => {
-				if (other !== accordion) other.open = false;
-			});
-			if (mobile.matches) scrollToAccordion(accordion);
+			if (accordion.open) scrollToAccordion(accordion);
 		});
 	});
 
@@ -88,11 +83,7 @@ if (!heroImage) throw new Error(`Services hero image not found in src/assets: ${
 		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
 		if (target instanceof HTMLDetailsElement) {
 			target.open = true;
-			if (mobile.matches) {
-				scrollToAccordion(target);
-			} else {
-				target.scrollIntoView({ block: 'start' });
-			}
+			scrollToAccordion(target);
 		}
 	};
 
